@@ -27,7 +27,7 @@ module "jumpvm" {
   zone                = length(local.region_zones) > 0 ? random_integer.zone_index[0].result : null
   account_credentials = {
     key_vault_configuration = {
-      resource_id = try(module.avm_res_keyvault_vault[0].resource_id, null)
+      resource_id = local.jump_vm_key_vault_resource_id
     }
   }
   enable_telemetry = var.enable_telemetry
